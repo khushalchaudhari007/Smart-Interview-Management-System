@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
 import java.util.List;
+import com.example.demo.dto.UserDTO;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -25,8 +26,15 @@ public class UserService {
     }
 
     // Get User By ID
-    public User getUserById(Long id) {
-        return userRepository.findById(id).orElse(null);
+    public UserDTO getUserById(Long id) {
+
+        User user = userRepository.findById(id).orElse(null);
+
+        if (user == null) {
+            return null;
+        }
+
+        return convertToDTO(user);
     }
 
     // Update User
@@ -52,4 +60,15 @@ public class UserService {
         userRepository.deleteById(id);
     }
 
+    private UserDTO convertToDTO(User user) {
+
+        UserDTO dto = new UserDTO();
+
+        dto.setId(user.getId());
+        dto.setName(user.getFullName());
+        dto.setEmail(user.getEmail());
+        dto.setRole(user.getRole());
+
+        return dto;
+    }
 }
