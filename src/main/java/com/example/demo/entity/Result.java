@@ -1,5 +1,9 @@
 package com.example.demo.entity;
 
+import java.time.LocalDate;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -10,21 +14,34 @@ public class Result {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String candidateName;
-    private String interviewRound;
-    private String resultStatus;
+    @ManyToOne
+    @JoinColumn(name = "candidate_id")
+    @JsonBackReference("candidate-results")
+    private Candidate candidate;
+
+    @ManyToOne
+    @JoinColumn(name = "interview_id")
+    private Interview interview;
+
+    private String finalStatus;
+
     private String remarks;
+
+    private LocalDate generatedDate;
 
     public Result() {
     }
 
-    public Result(Long id, String candidateName, String interviewRound,
-                  String resultStatus, String remarks) {
+    public Result(Long id, Candidate candidate, Interview interview,
+                  String finalStatus, String remarks,
+                  LocalDate generatedDate) {
+
         this.id = id;
-        this.candidateName = candidateName;
-        this.interviewRound = interviewRound;
-        this.resultStatus = resultStatus;
+        this.candidate = candidate;
+        this.interview = interview;
+        this.finalStatus = finalStatus;
         this.remarks = remarks;
+        this.generatedDate = generatedDate;
     }
 
     public Long getId() {
@@ -35,28 +52,28 @@ public class Result {
         this.id = id;
     }
 
-    public String getCandidateName() {
-        return candidateName;
+    public Candidate getCandidate() {
+        return candidate;
     }
 
-    public void setCandidateName(String candidateName) {
-        this.candidateName = candidateName;
+    public void setCandidate(Candidate candidate) {
+        this.candidate = candidate;
     }
 
-    public String getInterviewRound() {
-        return interviewRound;
+    public Interview getInterview() {
+        return interview;
     }
 
-    public void setInterviewRound(String interviewRound) {
-        this.interviewRound = interviewRound;
+    public void setInterview(Interview interview) {
+        this.interview = interview;
     }
 
-    public String getResultStatus() {
-        return resultStatus;
+    public String getFinalStatus() {
+        return finalStatus;
     }
 
-    public void setResultStatus(String resultStatus) {
-        this.resultStatus = resultStatus;
+    public void setFinalStatus(String finalStatus) {
+        this.finalStatus = finalStatus;
     }
 
     public String getRemarks() {
@@ -65,5 +82,13 @@ public class Result {
 
     public void setRemarks(String remarks) {
         this.remarks = remarks;
+    }
+
+    public LocalDate getGeneratedDate() {
+        return generatedDate;
+    }
+
+    public void setGeneratedDate(LocalDate generatedDate) {
+        this.generatedDate = generatedDate;
     }
 }

@@ -1,6 +1,11 @@
 package com.example.demo.service;
 
 import java.util.List;
+import com.example.demo.exception.ResourceNotFoundException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,7 +31,11 @@ public class CandidateService {
 
     // Get Candidate By ID
     public Candidate getCandidateById(Long id) {
-        return candidateRepository.findById(id).orElse(null);
+
+        return candidateRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Candidate with id " + id + " not found"));
     }
 
     // Update Candidate
@@ -56,5 +65,40 @@ public class CandidateService {
     // Delete Candidate
     public void deleteCandidate(Long id) {
         candidateRepository.deleteById(id);
+    }
+ // Search Candidate By Name
+    public List<Candidate> searchByName(String name) {
+        return candidateRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    // Search Candidate By Email
+    public List<Candidate> searchByEmail(String email) {
+        return candidateRepository.findByEmailContainingIgnoreCase(email);
+    }
+
+    // Search Candidate By Skills
+    public List<Candidate> searchBySkills(String skills) {
+        return candidateRepository.findBySkillsContainingIgnoreCase(skills);
+    }
+ // Pagination
+    public Page<Candidate> getCandidatesByPage(int page, int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
+
+        return candidateRepository.findAll(pageable);
+    }
+
+    // Sort by Name
+    public List<Candidate> sortByName() {
+
+        return candidateRepository.findAll(
+                Sort.by(Sort.Direction.ASC, "name"));
+    }
+
+    // Sort by CGPA
+    public List<Candidate> sortByCgpa() {
+
+        return candidateRepository.findAll(
+                Sort.by(Sort.Direction.DESC, "cgpa"));
     }
 }

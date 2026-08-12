@@ -29,5 +29,14 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
+### VS Code
+
 .vscode/
+
+# Uploaded resume files
+uploads/
+
+# Environment / secrets
+.env
+# Local application configuration - contains passwords
+src/main/resources/application.properties

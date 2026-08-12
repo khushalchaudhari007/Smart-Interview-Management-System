@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import com.example.demo.dto.FeedbackDTO;
 import com.example.demo.entity.Feedback;
 import com.example.demo.service.FeedbackService;
 
@@ -16,13 +17,13 @@ public class FeedbackController {
     private FeedbackService feedbackService;
 
     @PostMapping
-    public Feedback saveFeedback(@RequestBody Feedback feedback) {
-        return feedbackService.saveFeedback(feedback);
+    public Feedback addFeedback(@RequestBody FeedbackDTO dto) {
+        return feedbackService.addFeedback(dto);
     }
 
     @GetMapping
-    public List<Feedback> getAllFeedbacks() {
-        return feedbackService.getAllFeedbacks();
+    public List<Feedback> getAllFeedback() {
+        return feedbackService.getAllFeedback();
     }
 
     @GetMapping("/{id}")
@@ -30,10 +31,19 @@ public class FeedbackController {
         return feedbackService.getFeedbackById(id);
     }
 
-    @PutMapping("/{id}")
-    public Feedback updateFeedback(@PathVariable Long id,
-                                   @RequestBody Feedback feedback) {
-        return feedbackService.updateFeedback(id, feedback);
+    @GetMapping("/candidate/{candidateId}")
+    public List<Feedback> getByCandidate(@PathVariable Long candidateId) {
+        return feedbackService.getFeedbackByCandidate(candidateId);
+    }
+
+    @GetMapping("/interview/{interviewId}")
+    public List<Feedback> getByInterview(@PathVariable Long interviewId) {
+        return feedbackService.getFeedbackByInterview(interviewId);
+    }
+
+    @GetMapping("/interviewer/{interviewerId}")
+    public List<Feedback> getByInterviewer(@PathVariable Long interviewerId) {
+        return feedbackService.getFeedbackByInterviewer(interviewerId);
     }
 
     @DeleteMapping("/{id}")

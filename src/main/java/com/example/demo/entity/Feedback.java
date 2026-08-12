@@ -1,5 +1,7 @@
 package com.example.demo.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -10,31 +12,58 @@ public class Feedback {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String candidateName;
-    private String interviewerName;
+    // Candidate
+    @ManyToOne
+    @JoinColumn(name = "candidate_id")
+    @JsonBackReference("candidate-feedbacks")
+    private Candidate candidate;
+
+    // Interview
+    @ManyToOne
+    @JoinColumn(name = "interview_id")
+    private Interview interview;
+
+    // Interviewer
+    @ManyToOne
+    @JoinColumn(name = "interviewer_id")
+    private User interviewer;
+
+    // Ratings
     private String technicalRating;
     private String communicationRating;
     private String problemSolvingRating;
     private String overallFeedback;
     private String result;
 
+    // Default Constructor
     public Feedback() {
     }
 
-    public Feedback(Long id, String candidateName, String interviewerName,
-                    String technicalRating, String communicationRating,
-                    String problemSolvingRating, String overallFeedback,
+    // Parameterized Constructor
+    public Feedback(Long id,
+                    Candidate candidate,
+                    Interview interview,
+                    User interviewer,
+                    String technicalRating,
+                    String communicationRating,
+                    String problemSolvingRating,
+                    String overallFeedback,
                     String result) {
 
         this.id = id;
-        this.candidateName = candidateName;
-        this.interviewerName = interviewerName;
+        this.candidate = candidate;
+        this.interview = interview;
+        this.interviewer = interviewer;
         this.technicalRating = technicalRating;
         this.communicationRating = communicationRating;
         this.problemSolvingRating = problemSolvingRating;
         this.overallFeedback = overallFeedback;
         this.result = result;
     }
+
+    // ===========================
+    // Getters & Setters
+    // ===========================
 
     public Long getId() {
         return id;
@@ -44,20 +73,28 @@ public class Feedback {
         this.id = id;
     }
 
-    public String getCandidateName() {
-        return candidateName;
+    public Candidate getCandidate() {
+        return candidate;
     }
 
-    public void setCandidateName(String candidateName) {
-        this.candidateName = candidateName;
+    public void setCandidate(Candidate candidate) {
+        this.candidate = candidate;
     }
 
-    public String getInterviewerName() {
-        return interviewerName;
+    public Interview getInterview() {
+        return interview;
     }
 
-    public void setInterviewerName(String interviewerName) {
-        this.interviewerName = interviewerName;
+    public void setInterview(Interview interview) {
+        this.interview = interview;
+    }
+
+    public User getInterviewer() {
+        return interviewer;
+    }
+
+    public void setInterviewer(User interviewer) {
+        this.interviewer = interviewer;
     }
 
     public String getTechnicalRating() {

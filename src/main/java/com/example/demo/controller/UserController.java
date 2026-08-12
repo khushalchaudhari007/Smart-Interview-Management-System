@@ -2,11 +2,12 @@ package com.example.demo.controller;
 
 import java.util.List;
 
-import com.example.demo.dto.UserDTO;
+import jakarta.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import com.example.demo.dto.UserDTO;
 import com.example.demo.entity.User;
 import com.example.demo.service.UserService;
 
@@ -18,9 +19,13 @@ public class UserController {
     private UserService userService;
 
     // Create User
+ // Register User
     @PostMapping
-    public User saveUser(@RequestBody User user) {
-        return userService.saveUser(user);
+    public User registerUser(@Valid @RequestBody User user) {
+
+        System.out.println("========== REGISTER API CALLED ==========");
+
+        return userService.register(user);
     }
 
     // Get All Users
@@ -38,7 +43,7 @@ public class UserController {
     // Update User
     @PutMapping("/{id}")
     public User updateUser(@PathVariable Long id,
-                           @RequestBody User user) {
+                           @Valid @RequestBody User user) {
 
         return userService.updateUser(id, user);
     }

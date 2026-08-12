@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.example.demo.entity.Interview;
 import com.example.demo.service.InterviewService;
-
+import com.example.demo.dto.InterviewRequestDTO;
 @RestController
 @RequestMapping("/api/interviews")
 public class InterviewController {
@@ -17,10 +17,11 @@ public class InterviewController {
 
     // Add Interview
     @PostMapping
-    public Interview saveInterview(@RequestBody Interview interview) {
-        return interviewService.saveInterview(interview);
-    }
+    public Interview scheduleInterview(
+            @RequestBody InterviewRequestDTO dto) {
 
+        return interviewService.scheduleInterview(dto);
+    }
     // Get All Interviews
     @GetMapping
     public List<Interview> getAllInterviews() {
@@ -37,7 +38,6 @@ public class InterviewController {
     @PutMapping("/{id}")
     public Interview updateInterview(@PathVariable Long id,
                                      @RequestBody Interview interview) {
-
         return interviewService.updateInterview(id, interview);
     }
 
@@ -45,5 +45,27 @@ public class InterviewController {
     @DeleteMapping("/{id}")
     public void deleteInterview(@PathVariable Long id) {
         interviewService.deleteInterview(id);
+    }
+
+    // ===========================
+    // Business APIs
+    // ===========================
+
+    // Today's Interviews
+    @GetMapping("/today")
+    public List<Interview> getTodayInterviews() {
+        return interviewService.getTodayInterviews();
+    }
+
+    // Upcoming Interviews
+    @GetMapping("/upcoming")
+    public List<Interview> getUpcomingInterviews() {
+        return interviewService.getUpcomingInterviews();
+    }
+
+    // Interviews By Status
+    @GetMapping("/status/{status}")
+    public List<Interview> getInterviewsByStatus(@PathVariable String status) {
+        return interviewService.getInterviewsByStatus(status);
     }
 }

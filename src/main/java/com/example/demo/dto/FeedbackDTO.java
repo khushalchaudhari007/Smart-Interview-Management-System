@@ -3,6 +3,10 @@ package com.example.demo.dto;
 public class FeedbackDTO {
 
     private Long id;
+    private Long candidateId;
+    private Long interviewId;
+    private Long interviewerId;
+
     private String candidateName;
     private String interviewerName;
     private String technicalRating;
@@ -32,28 +36,28 @@ public class FeedbackDTO {
         this.result = result;
     }
 
-    public Long getId() {
-        return id;
+    public Long getCandidateId() {
+        return candidateId;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setCandidateId(Long candidateId) {
+        this.candidateId = candidateId;
     }
 
-    public String getCandidateName() {
-        return candidateName;
+    public Long getInterviewId() {
+        return interviewId;
     }
 
-    public void setCandidateName(String candidateName) {
-        this.candidateName = candidateName;
+    public void setInterviewId(Long interviewId) {
+        this.interviewId = interviewId;
     }
 
-    public String getInterviewerName() {
-        return interviewerName;
+    public Long getInterviewerId() {
+        return interviewerId;
     }
 
-    public void setInterviewerName(String interviewerName) {
-        this.interviewerName = interviewerName;
+    public void setInterviewerId(Long interviewerId) {
+        this.interviewerId = interviewerId;
     }
 
     public String getTechnicalRating() {

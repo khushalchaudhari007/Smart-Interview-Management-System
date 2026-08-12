@@ -1,5 +1,9 @@
 package com.example.demo.entity;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -10,27 +14,37 @@ public class Interview {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String candidateName;
-    private String interviewerName;
-    private String interviewDate;
-    private String interviewTime;
-    private String interviewMode;
-    private String status;
+    private LocalDate interviewDate;
 
+    private LocalTime interviewTime;
+
+    private String mode;
+
+    private String round;
+
+    private String status;
+    @ManyToOne
+    @JoinColumn(name = "candidate_id")
+    @JsonBackReference("candidate-interviews")
+    private Candidate candidate;
+
+    @ManyToOne
+    @JoinColumn(name = "interviewer_id")
+    private User interviewer;
     public Interview() {
     }
 
-    public Interview(Long id, String candidateName, String interviewerName,
-                     String interviewDate, String interviewTime,
-                     String interviewMode, String status) {
-
+    public Interview(Long id, LocalDate interviewDate, LocalTime interviewTime,
+                     String mode, String round, String status,
+                     Candidate candidate, User interviewer) {
         this.id = id;
-        this.candidateName = candidateName;
-        this.interviewerName = interviewerName;
         this.interviewDate = interviewDate;
         this.interviewTime = interviewTime;
-        this.interviewMode = interviewMode;
+        this.mode = mode;
+        this.round = round;
         this.status = status;
+        this.candidate = candidate;
+        this.interviewer = interviewer;
     }
 
     public Long getId() {
@@ -41,44 +55,36 @@ public class Interview {
         this.id = id;
     }
 
-    public String getCandidateName() {
-        return candidateName;
-    }
-
-    public void setCandidateName(String candidateName) {
-        this.candidateName = candidateName;
-    }
-
-    public String getInterviewerName() {
-        return interviewerName;
-    }
-
-    public void setInterviewerName(String interviewerName) {
-        this.interviewerName = interviewerName;
-    }
-
-    public String getInterviewDate() {
+    public LocalDate getInterviewDate() {
         return interviewDate;
     }
 
-    public void setInterviewDate(String interviewDate) {
+    public void setInterviewDate(LocalDate interviewDate) {
         this.interviewDate = interviewDate;
     }
 
-    public String getInterviewTime() {
+    public LocalTime getInterviewTime() {
         return interviewTime;
     }
 
-    public void setInterviewTime(String interviewTime) {
+    public void setInterviewTime(LocalTime interviewTime) {
         this.interviewTime = interviewTime;
     }
 
-    public String getInterviewMode() {
-        return interviewMode;
+    public String getMode() {
+        return mode;
     }
 
-    public void setInterviewMode(String interviewMode) {
-        this.interviewMode = interviewMode;
+    public void setMode(String mode) {
+        this.mode = mode;
+    }
+
+    public String getRound() {
+        return round;
+    }
+
+    public void setRound(String round) {
+        this.round = round;
     }
 
     public String getStatus() {
@@ -87,5 +93,21 @@ public class Interview {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public Candidate getCandidate() {
+        return candidate;
+    }
+
+    public void setCandidate(Candidate candidate) {
+        this.candidate = candidate;
+    }
+
+    public User getInterviewer() {
+        return interviewer;
+    }
+
+    public void setInterviewer(User interviewer) {
+        this.interviewer = interviewer;
     }
 }
